@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Hasta cuándo nevará?</title>
+<meta name="claude:search" content="Historia de datos interactiva sobre las estaciones de esquí de Europa y el cambio climático. Permite buscar una estación, recorrer un mapa que se convierte en gráfico de altitud, comparar nieve natural y artificial y filtrar más de 3.000 estaciones por país, periodo y emisiones.">
+<meta name="description" content="Qué estaciones de esquí europeas seguirán teniendo nieve suficiente a mediados de siglo y cuánto dependerán de la nieve artificial.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="portada">
+  <div class="ancho cabecera">
+    <h1>¿Hasta cuándo nevará?</h1>
+    <p class="entradilla">Una de cada tres estaciones de esquí europeas tenía nieve natural suficiente a finales del siglo XX. Con emisiones altas, a mediados de este siglo será una de cada cinco y, al final, una de cada diecisiete.</p>
+  </div>
+  <div class="ancho fila">
+    <ul class="recuento" id="recuento-portada" aria-live="polite"></ul>
+    <div class="controles" id="controles-portada"></div>
+  </div>
+  <div id="perfil" class="ancho"></div>
+  <p class="ancho pie-grafico">Cada línea vertical es una estación con 10 km de pistas o más, desde su base hasta su cima. Pasa el ratón para ver cuál es y haz clic para abrir su ficha. "Suficiente" significa al menos 100 días al año con 30 cm de nieve.</p>
+</header>
+
+<main id="contenido">
+
+<section class="banda oscura" id="ficha" aria-labelledby="t-ficha">
+  <div class="ancho">
+    <h2 id="t-ficha">Busca tu estación</h2>
+    <p class="entradilla">Escribe el nombre de una estación o elige una de las que conozco.</p>
+    <div class="ficha">
+      <div>
+        <div class="campo">
+          <label for="buscador">Nombre de la estación</label>
+          <input type="text" id="buscador" list="lista-estaciones" autocomplete="off" placeholder="Por ejemplo, Formigal">
+          <datalist id="lista-estaciones"></datalist>
+        </div>
+        <p id="aviso" role="status"></p>
+        <div class="atajos" id="atajos"></div>
+        <div aria-live="polite">
+          <h3 id="ficha-nombre"></h3>
+          <p class="veredicto" id="ficha-veredicto"></p>
+        </div>
+        <dl class="datos" id="ficha-datos"></dl>
+      </div>
+      <div>
+        <div class="controles" id="controles-ficha"></div>
+        <div id="grafico-ficha"></div>
+        <p class="pie-grafico">Días al año con al menos 30 cm de nieve, a la altitud media de la estación. La línea es el valor central de los modelos y la franja, el rango entre el 10&nbsp;% y el 90&nbsp;%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="historia" aria-label="Historia: del mapa de Europa a la altitud">
+  <div class="ancho historia">
+    <div class="pasos">
+      <div class="paso" data-paso="0"><h3>Así era: 1.025 estaciones con nieve de sobra</h3><p>En 1986-2005, el 33&nbsp;% de las 3.139 estaciones analizadas llegaba a los 100 días con nieve natural. Están sobre todo en los Alpes y en los países nórdicos. La mitad necesitaba cañones para llegar.</p></div>
+      <div class="paso" data-paso="1"><h3>A mediados de siglo quedan 569</h3><p>Es el escenario de emisiones altas en 2041-2060. El blanco se repliega a las cotas altas de los Alpes y a Escandinavia. En Europa central, siete de cada diez estaciones no llegan ni con nieve artificial.</p></div>
+      <div class="paso" data-paso="2"><h3>El Pirineo se queda sin blanco</h3><p>Tenía 16 estaciones fiables de 46. En 2041-2060 no queda ninguna. Baqueira pasa de 142 a 84 días y Grandvalira, de 136 a 84. Casi todas llegarían al mínimo, pero solo con cañones.</p></div>
+      <div class="paso" data-paso="3"><h3>Los Alpes resisten arriba</h3><p>Tignes baja de 181 a 152 días y Les Deux Alpes, de 191 a 170. Siguen muy por encima del mínimo. Las estaciones alpinas más bajas sí lo pierden: de 609 fiables quedan 329.</p></div>
+      <div class="paso" data-paso="4"><h3>¿Es solo cuestión de altura?</h3><p>Cada punto cambia de sitio: ahora la posición horizontal es la altitud media y la vertical, los días de nieve natural. Entre 1.800 y 2.200 metros, la mediana de los Alpes era de 147 días. La del Pirineo, de 93.</p></div>
+      <div class="paso" data-paso="5"><h3>No: a la misma altura, el sur pierde antes</h3><p>En 2041-2060, con emisiones altas, los Alpes se quedan en 121 días y el Pirineo, en 37. El Pirineo ya partía por debajo y además pierde más días a la misma altitud.</p></div>
+    </div>
+    <div class="lienzo">
+      <div class="leyenda" id="leyenda-historia"></div>
+      <svg id="svg-historia" role="img" aria-labelledby="desc-historia"></svg>
+      <p class="solo-lector" id="desc-historia">Mapa de Europa con las estaciones de esquí como puntos, que al avanzar se transforma en un gráfico de altitud y días de nieve natural. Los textos de cada paso resumen lo que se ve.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda oscura" id="artificial" aria-labelledby="t-artificial">
+  <div class="ancho">
+    <h2 id="t-artificial">Los cañones ayudan, pero cada vez hay menos frío para usarlos</h2>
+    <p class="entradilla">Para fabricar nieve hace falta agua y también frío. Compara cuánto sube la temporada con nieve artificial y qué cuesta conseguirlo.</p>
+    <div class="controles" style="margin-top:28px">
+      <div class="campo"><label for="zona">Zona</label><select id="zona"></select></div>
+      <div id="controles-artificial"></div>
+    </div>
+    <div class="dos">
+      <div>
+        <div class="leyenda" id="leyenda-artificial"></div>
+        <div id="barras"></div>
+        <p class="pie-grafico">Mediana de las estaciones de la zona, en días al año con al menos 30 cm de nieve.</p>
+      </div>
+      <div id="minis"></div>
+    </div>
+    <p class="lectura" id="lectura-artificial" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="banda" id="navidad" aria-labelledby="t-navidad">
+  <div class="ancho">
+    <h2 id="t-navidad">Catorce días que valen una temporada</h2>
+    <p class="entradilla">Del 22 de diciembre al 4 de enero es cuando más gente esquía. Cada cuadro es uno de esos 14 días: blanco si bastaría la nieve natural, azul si hacen falta cañones y vacío si no hay nieve suficiente.</p>
+    <div class="controles" id="controles-navidad" style="margin-top:28px"></div>
+    <div class="scroll"><table class="navidad"><caption class="solo-lector">Días con nieve suficiente en Navidad por estación y periodo</caption><thead></thead><tbody></tbody></table></div>
+    <p class="lectura" id="lectura-navidad" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="banda oscura" id="explorador" aria-labelledby="t-explorador">
+  <div class="ancho">
+    <h2 id="t-explorador">Explora las 3.139 estaciones</h2>
+    <p class="entradilla">Filtra por país, periodo o tamaño. El mapa y la tabla muestran lo mismo, así que puedes usar el que prefieras.</p>
+    <div class="controles" style="margin-top:28px">
+      <div class="campo"><label for="pais">País</label><select id="pais"></select></div>
+      <div id="controles-explorador" class="controles"></div>
+      <fieldset id="vision"></fieldset>
+      <div class="campo"><label for="km">Pistas: <output id="km-valor">todas</output></label><input type="range" id="km" min="0" max="100" step="5" value="0"></div>
+    </div>
+    <ul class="recuento" id="recuento-explorador" aria-live="polite" style="margin-top:28px"></ul>
+    <div class="explorador">
+      <div id="mapa-explorador"><svg role="img" aria-label="Mapa de las estaciones filtradas. La tabla contiene los mismos datos."></svg>
+        <p class="pie-grafico">Acerca el mapa con los botones o con Ctrl y la rueda, y arrastra para moverte. <button class="boton" id="acercar">Acercar</button> <button class="boton" id="alejar">Alejar</button></p></div>
+      <div>
+        <div class="tabla" tabindex="0" role="region" aria-label="Tabla de estaciones"><table><thead></thead><tbody></tbody></table></div>
+        <p class="pie-grafico" id="pie-tabla"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda papel" id="conclusiones" aria-labelledby="t-conclusiones">
+  <div class="ancho">
+    <h2 id="t-conclusiones">Qué se confirma y qué no</h2>
+    <p class="entradilla">Estas eran las cinco hipótesis de partida. Comparan 1986-2005 con 2041-2060 y emisiones altas.</p>
+    <table class="apila">
+      <thead><tr><th scope="col">Hipótesis</th><th scope="col">Resultado</th><th scope="col">Qué dicen los datos</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A la misma altitud, el sur pierde antes la nieve natural</th><td class="resultado">Se confirma</td><td>Entre 1.800 y 2.200 m, los Alpes pasan de 147 a 121 días y el Pirineo, de 93 a 37.</td></tr>
+        <tr><th scope="row">La nieve artificial compensa solo una parte y cuesta más</th><td class="resultado">Se confirma</td><td>Las estaciones con 100 días de nieve gestionada bajan del 83&nbsp;% al 56&nbsp;%. Las horas con frío para producirla caen de 658 a 483.</td></tr>
+        <tr><th scope="row">Llueve lo mismo, pero nieva menos</th><td class="resultado">Se confirma</td><td>La precipitación de invierno no baja, sube algo (de 461 a 525 kg/m²). La parte que cae como nieve pasa del 46&nbsp;% al 31&nbsp;%.</td></tr>
+        <tr><th scope="row">Las estaciones abandonadas ya tenían poca nieve</th><td class="resultado">Solo en parte</td><td>Su mediana era de 56 días, frente a 70 en las operativas. La diferencia es pequeña y solo 87 abandonadas tienen datos de altitud. El cierre depende de más cosas.</td></tr>
+        <tr><th scope="row">En cotas medias, la Navidad es lo primero que se pierde</th><td class="resultado">No se confirma</td><td>Entre 1.000 y 2.000 m cae casi al mismo ritmo que el resto de la temporada: del 92&nbsp;% al 76&nbsp;% de las estaciones, frente a del 95&nbsp;% al 78&nbsp;%.</td></tr>
+      </tbody>
+    </table>
+    <div class="metodo">
+      <div><h3>Cómo está hecho</h3><p>Cada estación de OpenSkiMap se asigna a su región NUTS-3 por coordenadas y al tramo de 100 m más cercano a su altitud media. De ahí salen sus días de nieve según Copernicus.</p><p>De 3.814 estaciones alpinas quedan 3.319 tras quitar duplicados, cotas incorrectas y casos a más de 300 m del tramo disponible. En los gráficos se usan las 3.139 operativas.</p></div>
+      <div><h3>Qué hay que tener en cuenta</h3><ul><li>Son simulaciones por región y altitud, no la medida de cada estación.</li><li>La nieve gestionada supone unos cañones estándar, no los que tiene cada una.</li><li>Los escenarios son RCP4.5 (moderadas) y RCP8.5 (altas), anteriores a los actuales SSP.</li><li>OpenSkiMap es colaborativo: unas zonas están mejor registradas que otras.</li><li>No predice cierres. Eso depende también de la economía de cada valle.</li></ul></div>
+      <div><h3>Fuentes y licencias</h3><p>Data from <a href="https://openskidata.org/">OpenSkiData</a> / OpenSkiMap.org, © OpenStreetMap contributors (ODbL), Skimap.org, Who's On First, © Mapterhorn. Copia del 16/11/2026.</p><p>Copernicus Climate Change Service (C3S), CC-BY, <a href="https://doi.org/10.24381/cds.2fe6a082">10.24381/cds.2fe6a082</a>. Contiene información modificada de Copernicus.</p><p>Regiones NUTS-3: © EuroGeographics para los límites administrativos (Eurostat). Mapa base: Natural Earth.</p><p>Jose Navarro Jamain. Visualización de datos, Máster en Ciencia de Datos, UOC. Diciembre de 2026. Código con licencia MIT.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="etiqueta" aria-hidden="true"></div>
+<script src="lib/d3.min.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/portada.js"></script>
+<script src="js/ficha.js"></script>
+<script src="js/historia.js"></script>
+<script src="js/artificial.js"></script>
+<script src="js/navidad.js"></script>
+<script src="js/explorador.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>
